@@ -14,9 +14,9 @@ username:
       "wheel"
       "audio"
       "video"
+      "lp"
       "networkmanager"
       "bluetooth"
-
       "podman"
     ];
 
