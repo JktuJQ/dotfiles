@@ -1,5 +1,5 @@
 {
-  description = "LaTeX development environment with texlive-full, texlab";
+  description = "LaTeX development environment";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";

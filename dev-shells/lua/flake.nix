@@ -1,5 +1,5 @@
 {
-  description = "Lua development environment (customizable version) with luarocks, lua-language-server, stylua";
+  description = "Lua development environment";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";

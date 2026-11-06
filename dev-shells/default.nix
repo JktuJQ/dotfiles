@@ -1,34 +1,38 @@
 {
   nix = {
     path = ./nix;
-    description = "Nix development with nil (LSP), nixfmt, deadnix, statix; for writing Nix expressions and modules";
+    description = "Nix development environment";
   };
   lua = {
     path = ./lua;
-    description = "Lua development environment (customizable version) with luarocks, lua-language-server, stylua";
+    description = "Lua development environment";
   };
   python = {
     path = ./python;
-    description = "Python development environment (customizable version) with pyright LSP, black";
+    description = "Python development environment";
   };
   c = {
     path = ./c;
-    description = "C with gcc, gdb, make, cmake, valgrind; clangd and clang-format included";
+    description = "C development environment";
   };
   cpp = {
     path = ./cpp;
-    description = "C++ with gcc/clang, cmake, gdb, clang-tools (clangd/clang-format), cppcheck, conan, vcpkg, doxygen, gtest, lcov; customizable compiler";
+    description = "C++ development environment";
+  };
+  java = {
+    path = ./java;
+    description = "Java development environment";
   };
   rust = {
     path = ./rust;
-    description = "Rust stable/beta/nightly with cargo, rust-analyzer, clippy, rustfmt; customizable channel via fenix";
+    description = "Rust development environment";
   };
   haskell = {
     path = ./haskell;
-    description = "Haskell with GHC (multiple versions), cabal, haskell-language-server, ghcid, hlint; customizable GHC version";
+    description = "Haskell development environment";
   };
   latex = {
     path = ./latex;
-    description = "LaTeX with texlive-full, texlab";
+    description = "LaTeX development environment";
   };
 }

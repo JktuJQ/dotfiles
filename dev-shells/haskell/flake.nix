@@ -1,5 +1,5 @@
 {
-  description = "Haskell development environment with customizable GHC version, cabal, haskell-language-server, ghcid, hlint";
+  description = "Haskell development environment";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
@@ -20,19 +20,18 @@
 
         ghcVersion = "ghc98"; # "ghc92", "ghc94", "ghc96", "ghc810"
 
-        ghc = pkgs.haskell.packages.${ghcVersion}.ghc;
-        hls = pkgs.haskell.packages.${ghcVersion}.haskell-language-server;
-        cabal = pkgs.haskell.packages.${ghcVersion}.cabal-install;
+        haskellPackages = pkgs.haskell.packages.${ghcVersion};
       in
       {
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
-            ghc
-            cabal
-
-            hls
+            haskellPackages.cabal-install
+            haskellPackages.ghc
             haskellPackages.ghcid
+
+            haskellPackages.haskell-language-server
             haskellPackages.hlint
+            haskellPackages.fourmolu
           ];
           shellHook = ''
             echo -e "\e[35m\e[0m Haskell (${ghcVersion}) environment ready"

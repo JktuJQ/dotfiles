@@ -1,5 +1,5 @@
 {
-  description = "Rust development environment (customizable channel) with rust-analyzer, cargo, clippy, rustfmt";
+  description = "Rust development environment";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";

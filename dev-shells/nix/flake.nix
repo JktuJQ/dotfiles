@@ -1,5 +1,5 @@
 {
-  description = "Nix development environment with nil (LSP), nixfmt, deadnix, statix; for writing Nix expressions and modules";
+  description = "Nix development environment";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";

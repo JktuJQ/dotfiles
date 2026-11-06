@@ -1,5 +1,5 @@
 {
-  description = "Python development environment (customizable version) with pyright LSP, black";
+  description = "Python development environment";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";

@@ -1,5 +1,5 @@
 {
-  description = "C++ development environment with customizable compiler (gcc/clang), clangd, cmake, gdb, cppcheck, conan, vcpkg, doxygen, gtest, lcov";
+  description = "C++ development environment";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";

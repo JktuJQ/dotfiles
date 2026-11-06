@@ -1,5 +1,5 @@
 {
-  description = "C development environment with gcc, gdb, make, cmake, valgrind; clangd and clang-format included";
+  description = "C development environment";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
@@ -23,7 +23,7 @@
           packages = with pkgs; [
             gcc
             gdb
-            make
+            gnumake
             cmake
             valgrind
 
