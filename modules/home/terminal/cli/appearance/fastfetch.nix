@@ -75,19 +75,19 @@
         }
         {
           type = "cpu";
-          key = "     󰻠 CPU     ";
+          key = "      CPU     ";
           keyColor = "31";
           format = "{1}";
         }
         {
           type = "gpu";
-          key = "     󰢮 GPU     ";
+          key = "     󰡀 GPU     ";
           keyColor = "33";
           format = "{2}";
         }
         {
           type = "memory";
-          key = "     󰍛 Memory  ";
+          key = "     󰢮 Memory  ";
           keyColor = "32";
         }
         {

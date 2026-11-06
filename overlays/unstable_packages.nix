@@ -2,6 +2,7 @@
 let
   packagesFromUnstable = [
     "codex"
+    "amnezia-vpn"
     # "neovim"
     # "kitty"
     # "yazi"
