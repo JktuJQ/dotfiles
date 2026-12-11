@@ -19,6 +19,15 @@ let
     moveDir = dir: lua ''hl.dsp.window.move({ direction = "${dir}" })'';
     resizeRel =
       x: y: lua "hl.dsp.window.resize({ x = ${toString x}, y = ${toString y}, relative = true })";
+    curve = { name, points }: {
+      _args = [
+        name
+        {
+          type = "bezier";
+          inherit points;
+        }
+      ];
+    };
     drag = lua "hl.dsp.window.drag()";
     resize = lua "hl.dsp.window.resize()";
     focusWorkspace = ws: lua ''hl.dsp.focus({ workspace = "${toString ws}" })'';
@@ -103,33 +112,45 @@ in
       };
 
       curve = [
-        {
-          _args = [
-            "md3_decel"
-            {
-              type = "bezier";
-              points = lua "{ { 0.05, 0.7 }, { 0.1, 1 } }";
-            }
+        (dsp.curve {
+          name = "md3_decel";
+          points = [
+            [
+              0.05
+              0.7
+            ]
+            [
+              0.1
+              1
+            ]
           ];
-        }
-        {
-          _args = [
-            "easeOutExpo"
-            {
-              type = "bezier";
-              points = lua "{ { 0.16, 1 }, { 0.3, 1 } }";
-            }
+        })
+        (dsp.curve {
+          name = "easeOutExpo";
+          points = [
+            [
+              0.16
+              1
+            ]
+            [
+              0.3
+              1
+            ]
           ];
-        }
-        {
-          _args = [
-            "fluent_decel"
-            {
-              type = "bezier";
-              points = lua "{ { 0.1, 1 }, { 0, 1 } }";
-            }
+        })
+        (dsp.curve {
+          name = "fluent_decel";
+          points = [
+            [
+              0.1
+              1
+            ]
+            [
+              0
+              1
+            ]
           ];
-        }
+        })
       ];
 
       animation = [
@@ -260,9 +281,13 @@ in
       bind = [
         (bind "SUPER + Q" dsp.close)
         (bind "SUPER + SHIFT + Q" dsp.kill)
+        (bind "SUPER + CTRL + SHIFT + ALT + Q" (dsp.exec "loginctl terminate-user $USER"))
+
         (bind "SUPER + F" dsp.fullscreen)
         (bind "SUPER + SHIFT + F" dsp.float)
+
         (bind "SUPER + S" (dsp.layout "togglesplit"))
+
         (bind "SUPER + H" (dsp.focusDir "l"))
         (bind "SUPER + L" (dsp.focusDir "r"))
         (bind "SUPER + K" (dsp.focusDir "u"))
@@ -275,16 +300,24 @@ in
         (bindOpts "SUPER + ALT + L" (dsp.resizeRel 10 0) { repeating = true; })
         (bindOpts "SUPER + ALT + K" (dsp.resizeRel 0 (-10)) { repeating = true; })
         (bindOpts "SUPER + ALT + J" (dsp.resizeRel 0 10) { repeating = true; })
+
+        (bind "SUPER + left" (dsp.focusWorkspace "r-1"))
+        (bind "SUPER + right" (dsp.focusWorkspace "r+1"))
+
+        (bindOpts "SUPER + mouse:272" dsp.drag { mouse = true; })
+        (bindOpts "SUPER + mouse:273" dsp.resize { mouse = true; })
+
         (bind "SUPER + T" (dsp.exec config.home.sessionVariables.TERMINAL))
         (bind "SUPER + B" (dsp.exec config.home.sessionVariables.BROWSER))
         (bind "SUPER + SPACE" (dsp.exec config.home.sessionVariables.LAUNCHER))
         (bind "SUPER + E" (dsp.exec config.home.sessionVariables.FILE_MANAGER))
         (bind "SUPER + escape" (dsp.exec "wlogout"))
-        (bind "SUPER + CTRL + SHIFT + ALT + Q" (dsp.exec "loginctl terminate-user $USER"))
+
         (bind "Print" (dsp.exec "hyprshot -m output"))
         (bind "SUPER + Print" (dsp.exec "hyprshot -m window"))
         (bind "SUPER + SHIFT + S" (dsp.exec "hyprshot -m region --clipboard-only --freeze"))
         (bind "SUPER + CTRL + SHIFT + S" (dsp.exec "hyprshot -m region --freeze"))
+
         (bindOpts "XF86AudioRaiseVolume" (dsp.exec "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+") {
           repeating = true;
         })
@@ -293,12 +326,9 @@ in
         })
         (bind "XF86AudioMute" (dsp.exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
         (bind "XF86AudioMicMute" (dsp.exec "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
+
         (bindOpts "XF86MonBrightnessUp" (dsp.exec "brightnessctl set +5%") { repeating = true; })
         (bindOpts "XF86MonBrightnessDown" (dsp.exec "brightnessctl set 5%-") { repeating = true; })
-        (bind "SUPER + left" (dsp.focusWorkspace "r-1"))
-        (bind "SUPER + right" (dsp.focusWorkspace "r+1"))
-        (bindOpts "SUPER + mouse:272" dsp.drag { mouse = true; })
-        (bindOpts "SUPER + mouse:273" dsp.resize { mouse = true; })
       ];
     };
 

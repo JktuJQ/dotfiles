@@ -18,7 +18,7 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
 
-        ghcVersion = "ghc98"; # "ghc92", "ghc94", "ghc96", "ghc810"
+        ghcVersion = "ghc910"; # "ghc92", "ghc94", "ghc96", "ghc810"
 
         haskellPackages = pkgs.haskell.packages.${ghcVersion};
       in

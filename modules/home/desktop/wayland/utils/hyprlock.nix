@@ -50,7 +50,7 @@ in
           valign = "bottom";
         }
         {
-          text = "cmd[update:1] date +\"%l:%M\"";
+          text = "$TIME";
           color = "rgb(${colors.base05})";
           font_size = 120;
           font_family = "${font} black";
@@ -59,7 +59,7 @@ in
           valign = "top";
         }
         {
-          text = "cmd[update:1] date +\"%a\"";
+          text = "cmd[update:60000] date +\"%a\"";
           color = "rgb(${colors.base05})";
           font_size = 16;
           font_family = font;
@@ -77,7 +77,7 @@ in
           valign = "top";
         }
         {
-          text = "cmd[update:1] date +\"%e\"";
+          text = "cmd[update:60000] date +\"%e\"";
           color = "rgb(${colors.base05})";
           font_size = 16;
           font_family = font;
@@ -95,7 +95,7 @@ in
           valign = "top";
         }
         {
-          text = "cmd[update:1000] date +\"%b\"";
+          text = "cmd[update:60000] date +\"%b\"";
           color = "rgb(${colors.base05})";
           font_size = 16;
           font_family = font;
@@ -113,7 +113,7 @@ in
           valign = "top";
         }
         {
-          text = "cmd[update:1000] date +\"%Y\"";
+          text = "cmd[update:60000] date +\"%Y\"";
           color = "rgb(${colors.base05})";
           font_size = 16;
           font_family = font;

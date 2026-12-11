@@ -12,12 +12,12 @@
       listener = [
         {
           timeout = 300;
-          on_timeout = "hyprctl dispatch dpms off";
-          on_resume = "hyprctl dispatch dpms on";
+          on-timeout = ''hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })' '';
+          on-resume = ''hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })' '';
         }
         {
           timeout = 600;
-          on_timeout = "hyprlock";
+          on-timeout = "hyprlock";
         }
       ];
     };
