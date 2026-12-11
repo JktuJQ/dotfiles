@@ -29,8 +29,8 @@
     (nixosModulesDir + "applications/allow_unfree.nix")
     (nixosModulesDir + "applications/games/steam.nix")
     (nixosModulesDir + "applications/virtualisation/podman.nix")
-    (nixosModulesDir + "applications/ai/openvino.nix")
-    (nixosModulesDir + "applications/ai/webui.nix")
+    #(nixosModulesDir + "applications/ai/openvino.nix")
+    #(nixosModulesDir + "applications/ai/webui.nix")
 
     (nixosModulesDir + "desktop/xdg.nix")
     (nixosModulesDir + "desktop/wayland/regreet.nix")

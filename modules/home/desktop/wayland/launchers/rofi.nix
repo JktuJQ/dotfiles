@@ -5,24 +5,24 @@
 }:
 
 let
-  colors = config.lib.stylix.colors;
+  colors = config.lib.stylix.colors.withHashtag;
   fontName = config.stylix.fonts.monospace.name;
 
   themeFile = pkgs.writeText "rofi-theme.rasi" /* rasi */ ''
     * {
       font: "${fontName} 12";
-      bg: #${colors.base00};
-      fg: #${colors.base05};
-      text-sec: #${colors.base07};
-      accent: #${colors.base0D};
+      bg: ${colors.base00};
+      fg: ${colors.base05};
+      text-sec: ${colors.base07};
+      accent: ${colors.base0D};
     }
 
     window {
       transparency: "real";
-      background-color: #${colors.base00}cc;
+      background-color: ${colors.base00}cc;
       border-radius: 16px;
       border: 1px;
-      border-color: #${colors.base07}33;
+      border-color: ${colors.base07}33;
       padding: 8px;
       width: 600px;
       location: center;
@@ -39,7 +39,7 @@ let
     inputbar {
       children: [ prompt, entry ];
       padding: 8px 12px;
-      background-color: #${colors.base07}0d;
+      background-color: ${colors.base07}0d;
       border-radius: 12px;
       spacing: 8px;
     }
@@ -50,8 +50,8 @@ let
 
     entry {
       placeholder: "Search...";
-      placeholder-color: #${colors.base07}cc;
-      text-color: #${colors.base05}ff;
+      placeholder-color: ${colors.base07}cc;
+      text-color: ${colors.base05}ff;
       font: "${fontName} 14";
       background-color: transparent;
     }
@@ -78,11 +78,11 @@ let
     }
 
     element selected {
-      background-color: #${colors.base0D}33;
+      background-color: ${colors.base0D}33;
     }
 
     element-text {
-      text-color: #${colors.base05}ff;
+      text-color: ${colors.base05}ff;
       font: "${fontName} 13";
       background-color: transparent;
     }
@@ -102,10 +102,11 @@ in
     enable = true;
     package = pkgs.rofi;
 
-    extraConfig = {
+    settings = {
       modi = "drun,window,run,combi";
       combi-modi = "window,drun,run";
       show-icons = true;
+      click-to-exit = false;
       combi-display-format = "{mode}  {text}";
       drun-display-format = "{name}";
       sorting-method = "levenshtein";

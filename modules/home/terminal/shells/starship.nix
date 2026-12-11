@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  colors = config.lib.stylix.colors;
+  colors = config.lib.stylix.colors.withHashtag;
 in
 {
   programs.starship = {
@@ -30,16 +30,16 @@ in
       palette = "stylix";
       palettes = {
         stylix = {
-          peach = "#${colors.base0D}";
-          yellow = "#${colors.base0A}";
-          green = "#${colors.base0B}";
-          sapphire = "#${colors.base0C}";
-          lavender = "#${colors.base0E}";
-          crust = "#${colors.base00}";
-          surface2 = "#${colors.base02}";
-          surface1 = "#${colors.base01}";
-          surface0 = "#${colors.base00}";
-          text = "#${colors.base05}";
+          peach = "${colors.base0D}";
+          yellow = "${colors.base0A}";
+          green = "${colors.base0B}";
+          sapphire = "${colors.base0C}";
+          lavender = "${colors.base0E}";
+          crust = "${colors.base00}";
+          surface2 = "${colors.base02}";
+          surface1 = "${colors.base01}";
+          surface0 = "${colors.base00}";
+          text = "${colors.base05}";
         };
       };
       os = {

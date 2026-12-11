@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  colors = config.lib.stylix.colors;
+  colors = config.lib.stylix.colors.withHashtag;
 
   monitor1 = "eDP-1";
   monitor2 = "HDMI-A-1";
@@ -52,6 +52,7 @@ in
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
+    systemd.enable = false;
 
     settings = {
       monitor = [
@@ -76,8 +77,8 @@ in
           border_size = 2;
           layout = "dwindle";
           col = {
-            active_border = "#${colors.base0D}";
-            inactive_border = "#${colors.base02}";
+            active_border = "${colors.base0D}";
+            inactive_border = "${colors.base02}";
           };
         };
         dwindle = {
@@ -267,6 +268,13 @@ in
         }
       ];
 
+      window_rule = [
+        {
+          match.class = "kitty";
+          suppress_event = "maximize";
+        }
+      ];
+
       workspace_rule = lib.concatMap (i: [
         {
           workspace = i;
@@ -390,5 +398,10 @@ in
           end)
       end
     '';
+  };
+
+  stylix.targets = {
+    gnome.enable = false;
+    kde.enable = false;
   };
 }

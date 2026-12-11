@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  colors = config.lib.stylix.colors;
+  colors = config.lib.stylix.colors.withHashtag;
   font = config.stylix.fonts.monospace.name;
 in
 {
@@ -126,16 +126,16 @@ in
     };
 
     style = /* css */ ''
-      @define-color bg #${colors.base00};
-      @define-color bg-darker #${colors.base01};
-      @define-color fg #${colors.base05};
-      @define-color text-sec #${colors.base07};
-      @define-color accent #${colors.base0D};
-      @define-color border #${colors.base02};
-      @define-color red #${colors.base08};
-      @define-color green #${colors.base0B};
-      @define-color surface #${colors.base01};
-      @define-color surface-bright #${colors.base03};
+      @define-color bg ${colors.base00};
+      @define-color bg-darker ${colors.base01};
+      @define-color fg ${colors.base05};
+      @define-color text-sec ${colors.base07};
+      @define-color accent ${colors.base0D};
+      @define-color border ${colors.base02};
+      @define-color red ${colors.base08};
+      @define-color green ${colors.base0B};
+      @define-color surface ${colors.base01};
+      @define-color surface-bright ${colors.base03};
 
       * {
         font-family: "${font}";

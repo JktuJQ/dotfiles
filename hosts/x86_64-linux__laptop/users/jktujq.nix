@@ -1,7 +1,6 @@
 username:
 {
   config,
-  pkgs,
   homeModulesDir,
   assetsDir,
   ...
@@ -63,9 +62,9 @@ username:
       #(homeModulesDir + "applications/editors/vim.nix")
       (homeModulesDir + "applications/editors/neovim.nix")
 
-      (homeModulesDir + "applications/utils/qalculate.nix")
+      #(homeModulesDir + "applications/utils/qalculate.nix")
 
-      (homeModulesDir + "applications/virtualisation/podman-desktop.nix")
+      #(homeModulesDir + "applications/virtualisation/podman-desktop.nix")
 
       (homeModulesDir + "applications/file_managers/yazi.nix")
       (homeModulesDir + "applications/file_managers/thunar.nix")
@@ -75,13 +74,12 @@ username:
       (homeModulesDir + "applications/media/images/imv.nix")
       (homeModulesDir + "applications/media/videos/mpv.nix")
       (homeModulesDir + "applications/media/videos/obs.nix")
-      (homeModulesDir + "applications/media/music/spotify.nix")
+      #(homeModulesDir + "applications/media/music/spotify.nix")
       (homeModulesDir + "applications/media/documents/zathura.nix")
       (homeModulesDir + "applications/media/documents/mousepad.nix")
-      (homeModulesDir + "applications/media/documents/libreoffice.nix")
-      (homeModulesDir + "applications/media/documents/obsidian.nix")
+      #(homeModulesDir + "applications/media/documents/obsidian.nix")
 
-      (homeModulesDir + "applications/communications/thunderbird.nix")
+      #(homeModulesDir + "applications/communications/thunderbird.nix")
       (homeModulesDir + "applications/communications/telegram.nix")
       (homeModulesDir + "applications/communications/discord.nix")
       (homeModulesDir + "applications/communications/zoom.nix")

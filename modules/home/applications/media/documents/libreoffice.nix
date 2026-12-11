@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    libreoffice-still
+    libreoffice
 
     hunspell
     hunspellDicts.en_US

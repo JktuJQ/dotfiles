@@ -5,7 +5,7 @@
 }:
 
 let
-  colors = config.lib.stylix.colors;
+  colors = config.lib.stylix.colors.withHashtag;
   fontName = config.stylix.fonts.monospace.name;
 
   wlogout = pkgs.writeShellScriptBin "wlogout" /* bash */ ''
@@ -57,8 +57,8 @@ in
       }
 
       button {
-        color: #${colors.base05};
-        background-color: #${colors.base00};
+        color: ${colors.base05};
+        background-color: ${colors.base00};
         border-style: none;
         border-radius: 20px;
         background-repeat: no-repeat;
@@ -73,8 +73,8 @@ in
       }
 
       button:focus, button:active, button:hover {
-        background-color: #${colors.base01};
-        color: #${colors.base05};
+        background-color: ${colors.base01};
+        color: ${colors.base05};
         outline-style: none;
       }
 

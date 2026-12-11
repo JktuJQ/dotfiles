@@ -45,5 +45,8 @@
     opacity.terminal = 0.9;
 
     autoEnable = true;
+    targets = {
+      gtksourceview.enable = false;
+    };
   };
 }

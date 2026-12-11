@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  palette = config.lib.stylix.colors;
+  palette = config.lib.stylix.colors.withHashtag;
   fontName = config.stylix.fonts.monospace.name;
 in
 {
@@ -8,10 +8,10 @@ in
     enable = true;
 
     settings = {
-      background-color = "#${palette.base00}";
-      text-color = "#${palette.base05}";
-      border-color = "#${palette.base0D}";
-      progress-color = "over #${palette.base0A}";
+      background-color = "${palette.base00}";
+      text-color = "${palette.base05}";
+      border-color = "${palette.base0D}";
+      progress-color = "over ${palette.base0A}";
 
       anchor = "top-right";
       layer = "overlay";
