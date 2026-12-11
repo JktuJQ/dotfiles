@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  lib,
   ...
 }:
 {
@@ -11,7 +10,7 @@
     vimAlias = true;
     sideloadInitLua = true;
     extraPackages = with pkgs; [
-      nil
+      nixd
       nixfmt
 
       tree-sitter
