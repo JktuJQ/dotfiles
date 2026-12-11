@@ -22,7 +22,7 @@
       }
     ];
 
-    interactiveShellInit = ''
+    interactiveShellInit = /* fish */ ''
       set fish_greeting
       fastfetch
 

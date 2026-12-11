@@ -8,7 +8,7 @@ let
   colors = config.lib.stylix.colors;
   fontName = config.stylix.fonts.monospace.name;
 
-  wlogout = pkgs.writeShellScriptBin "wlogout" ''
+  wlogout = pkgs.writeShellScriptBin "wlogout" /* bash */ ''
     ${pkgs.wlogout}/bin/wlogout --buttons-per-row 4 "$@"
   '';
 in
@@ -45,7 +45,7 @@ in
       }
     ];
 
-    style = ''
+    style = /* css */ ''
       * {
         font-family: "${fontName}", monospace;
         font-weight: 700;

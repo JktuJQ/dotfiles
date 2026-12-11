@@ -13,7 +13,7 @@
 
   home.file = {
     ".config/fish/conf.d/zzz-fzf-bindings.fish" = lib.mkIf config.programs.fish.enable {
-      text = ''
+      text = /* fish */ ''
         function fish_user_key_bindings
           bind -M insert -e ctrl-t
           bind -M insert -e ctrl-r

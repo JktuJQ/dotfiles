@@ -46,7 +46,7 @@
             RUST_SRC_PATH = "${toolchain}/lib/rustlib/src/rust/library";
           };
 
-          shellHook = ''
+          shellHook = /* bash */ ''
             echo -e "\e[31m󱘗\e[0m Rust (${rustChannel}) environment ready"
           '';
         };

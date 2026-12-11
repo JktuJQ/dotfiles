@@ -125,7 +125,7 @@ in
       };
     };
 
-    style = ''
+    style = /* css */ ''
       @define-color bg #${colors.base00};
       @define-color bg-darker #${colors.base01};
       @define-color fg #${colors.base05};

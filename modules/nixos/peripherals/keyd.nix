@@ -14,7 +14,7 @@
     };
   };
 
-  environment.etc."libinput/local-overrides.quirks".text = ''
+  environment.etc."libinput/local-overrides.quirks".text = /* conf */ ''
     [Serial Keyboards]
     MatchUdevType=keyboard
     MatchName=keyd virtual keyboard

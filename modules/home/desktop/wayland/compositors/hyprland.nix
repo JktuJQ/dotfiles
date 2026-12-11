@@ -9,16 +9,16 @@ let
 
   lua = lib.generators.mkLuaInline;
   dsp = {
-    exec = cmd: lua ''hl.dsp.exec_cmd("${cmd}")'';
-    layout = cmd: lua ''hl.dsp.layout("${cmd}")'';
-    close = lua "hl.dsp.window.close()";
-    kill = lua "hl.dsp.window.kill()";
-    float = lua ''hl.dsp.window.float({ action = "toggle" })'';
-    fullscreen = lua ''hl.dsp.window.fullscreen({ action = "toggle" })'';
-    focusDir = dir: lua ''hl.dsp.focus({ direction = "${dir}" })'';
-    moveDir = dir: lua ''hl.dsp.window.move({ direction = "${dir}" })'';
+    exec = cmd: lua /* lua */ ''hl.dsp.exec_cmd("${cmd}")'';
+    layout = cmd: lua /* lua */ ''hl.dsp.layout("${cmd}")'';
+    close = lua /* lua */ "hl.dsp.window.close()";
+    kill = lua /* lua */ "hl.dsp.window.kill()";
+    float = lua /* lua */ ''hl.dsp.window.float({ action = "toggle" })'';
+    fullscreen = lua /* lua */ ''hl.dsp.window.fullscreen({ action = "toggle" })'';
+    focusDir = dir: lua /* lua */ ''hl.dsp.focus({ direction = "${dir}" })'';
+    moveDir = dir: lua /* lua */ ''hl.dsp.window.move({ direction = "${dir}" })'';
     resizeRel =
-      x: y: lua "hl.dsp.window.resize({ x = ${toString x}, y = ${toString y}, relative = true })";
+      x: y: lua /* lua */ "hl.dsp.window.resize({ x = ${toString x}, y = ${toString y}, relative = true })";
     curve = { name, points }: {
       _args = [
         name
@@ -28,10 +28,10 @@ let
         }
       ];
     };
-    drag = lua "hl.dsp.window.drag()";
-    resize = lua "hl.dsp.window.resize()";
-    focusWorkspace = ws: lua ''hl.dsp.focus({ workspace = "${toString ws}" })'';
-    moveToWorkspace = ws: lua ''hl.dsp.window.move({ workspace = "${toString ws}" })'';
+    drag = lua /* lua */ "hl.dsp.window.drag()";
+    resize = lua /* lua */ "hl.dsp.window.resize()";
+    focusWorkspace = ws: lua /* lua */ ''hl.dsp.focus({ workspace = "${toString ws}" })'';
+    moveToWorkspace = ws: lua /* lua */ ''hl.dsp.window.move({ workspace = "${toString ws}" })'';
   };
 
   bind = keys: dispatcher: {
@@ -332,7 +332,7 @@ in
       ];
     };
 
-    extraConfig = ''
+    extraConfig = /* lua */ ''
       local monitor = 0
 
       hl.bind("SUPER + TAB", function()

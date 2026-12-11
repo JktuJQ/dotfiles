@@ -2,7 +2,7 @@
 {
   home.packages = with pkgs; [ thunar ];
 
-  xdg.configFile."Thunar/uca.xml".text = ''
+  xdg.configFile."Thunar/uca.xml".text = /* xml */ ''
     <?xml version="1.0" encoding="UTF-8"?>
     <actions>
       <action>

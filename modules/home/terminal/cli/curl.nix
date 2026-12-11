@@ -2,7 +2,7 @@
 {
   home.packages = [ pkgs.curl ];
 
-  home.file.".curlrc".text = ''
+  home.file.".curlrc".text = /* conf */ ''
     progress-bar
   '';
 }

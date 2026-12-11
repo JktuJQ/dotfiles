@@ -33,7 +33,7 @@
             stylua
           ];
 
-          shellHook = ''
+          shellHook = /* bash */ ''
             echo -e "\e[34m\e[0m Lua (${luaVersion}) environment ready"
           '';
         };

@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 let
-  tuiPaddingWatcher = pkgs.writeText "kitty-tui-padding" ''
+  tuiPaddingWatcher = pkgs.writeText "kitty-tui-padding" /* python */ ''
     from kitty.fast_data_types import add_timer, get_boss
 
     EDGES = ("left", "top", "right", "bottom")

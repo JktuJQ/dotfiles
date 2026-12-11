@@ -3,7 +3,7 @@
   programs.zellij = {
     enable = true;
 
-    extraConfig = ''
+    extraConfig = /* kdl */ ''
       show_startup_tips false
       show_release_notes false
       default_shell "${config.home.sessionVariables.SHELL}"

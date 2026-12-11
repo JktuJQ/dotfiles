@@ -35,7 +35,7 @@
             python.pkgs.black
           ];
 
-          postShellHook = ''
+          postShellHook = /* bash */ ''
             venvVersionWarn() {
               local venvVersion
               venvVersion="$("$venvDir/bin/python" -c 'import platform; print(platform.python_version())')"

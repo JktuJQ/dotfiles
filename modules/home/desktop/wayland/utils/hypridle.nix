@@ -12,8 +12,8 @@
       listener = [
         {
           timeout = 300;
-          on-timeout = ''hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })' '';
-          on-resume = ''hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })' '';
+          on-timeout = /* bash */ ''hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })' '';
+          on-resume = /* bash */ ''hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })' '';
         }
         {
           timeout = 600;

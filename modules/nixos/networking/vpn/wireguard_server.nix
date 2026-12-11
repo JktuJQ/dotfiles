@@ -35,10 +35,10 @@ in
       listenPort = port;
       peers = [ ];
 
-      postSetup = ''
+      postSetup = /* bash */ ''
         ${pkgs.iptables}/bin/iptables -t nat -A POSTROUTING -s ${subnet} -o ${externalInterface} -j MASQUERADE
       '';
-      postShutdown = ''
+      postShutdown = /* bash */ ''
         ${pkgs.iptables}/bin/iptables -t nat -D POSTROUTING -s ${subnet} -o ${externalInterface} -j MASQUERADE
       '';
     };
@@ -46,7 +46,7 @@ in
 
   environment.systemPackages = with pkgs; [
     wireguard-tools
-    (pkgs.writeShellScriptBin "wg-clients" ''
+    (pkgs.writeShellScriptBin "wg-clients" /* bash */ ''
       #!/run/current-system/sw/bin/bash
       set -e
       PEERS_FILE="${peersFile}"

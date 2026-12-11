@@ -33,7 +33,7 @@
 
           JAVA_HOME = "${jdk}";
 
-          shellHook = ''
+          shellHook = /* bash */ ''
             echo -e "\e[31m\e[0m Java (${javaVersion}) environment ready"
           '';
         };

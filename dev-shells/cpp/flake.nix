@@ -43,7 +43,7 @@
       {
         devShells.default = pkgs.mkShell.override { stdenv = stdenv; } {
           packages = extraTools;
-          shellHook = ''
+          shellHook = /* bash */ ''
             echo -e "\e[36m\e[0m C++ (${compiler}) environment ready"
           '';
         };

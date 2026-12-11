@@ -24,7 +24,7 @@
             texlive.combined.scheme-full
             texlab
           ];
-          shellHook = ''
+          shellHook = /* bash */ ''
             echo -e "\e[33m∑\e[0m LaTeX environment ready"
           '';
         };

@@ -33,7 +33,7 @@
             haskellPackages.hlint
             haskellPackages.fourmolu
           ];
-          shellHook = ''
+          shellHook = /* bash */ ''
             echo -e "\e[35m\e[0m Haskell (${ghcVersion}) environment ready"
           '';
         };

@@ -8,7 +8,7 @@ let
   colors = config.lib.stylix.colors;
   fontName = config.stylix.fonts.monospace.name;
 
-  themeFile = pkgs.writeText "rofi-theme.rasi" ''
+  themeFile = pkgs.writeText "rofi-theme.rasi" /* rasi */ ''
     * {
       font: "${fontName} 12";
       bg: #${colors.base00};

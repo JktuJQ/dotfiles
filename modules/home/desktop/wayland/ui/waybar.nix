@@ -227,7 +227,7 @@ in
             off = "󰌿";
           };
           return-type = "json";
-          exec = ''
+          exec = /* bash */ ''
             if ip link show amn0 2>/dev/null | grep -q "state"; then
               echo '{"text": "on", "alt": "on"}'
             else
@@ -277,7 +277,7 @@ in
       };
     };
 
-    style = ''
+    style = /* css */ ''
       @define-color bg #${colors.base00};
       @define-color fg #${colors.base05};
       @define-color text-sec #${colors.base07};

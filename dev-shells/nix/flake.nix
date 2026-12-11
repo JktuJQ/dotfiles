@@ -27,7 +27,7 @@
             statix
           ];
 
-          shellHook = ''
+          shellHook = /* bash */ ''
             echo -e "\e[36m\e[0m Nix environment ready"
           '';
         };

@@ -7,7 +7,7 @@
     terminal = "tmux-256color";
     shortcut = "b";
 
-    extraConfig = ''
+    extraConfig = /* tmux */ ''
       unbind 'c'
       unbind 'n'
       unbind 'p'
