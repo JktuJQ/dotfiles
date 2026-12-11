@@ -47,6 +47,12 @@ username:
 
       (homeModulesDir + "terminal/cli/ai/copilot.nix")
       (homeModulesDir + "terminal/cli/ai/codex.nix")
+      (homeModulesDir + "terminal/cli/ai/skills/documents.nix")
+      (homeModulesDir + "terminal/cli/ai/skills/documentation.nix")
+      (homeModulesDir + "terminal/cli/ai/tools/rtk.nix")
+      (homeModulesDir + "terminal/cli/ai/mcp/mcp.nix")
+      (homeModulesDir + "terminal/cli/ai/mcp/context7.nix")
+      (homeModulesDir + "terminal/cli/ai/mcp/serena.nix")
 
       (homeModulesDir + "terminal/cli/appearance/color-scripts.nix")
       (homeModulesDir + "terminal/cli/appearance/rgrc.nix")
