@@ -95,6 +95,19 @@ let
     mode-switcher {
       enabled: false;
     }
+
+    error-message {
+      padding: 14px 16px;
+      border: 0 0 0 3px;
+      border-radius: 10px;
+      border-color: ${colors.base08};
+      background-color: ${colors.base01};
+    }
+
+    textbox {
+      background-color: ${colors.base01};
+      text-color: @fg;
+    }
   '';
 in
 {

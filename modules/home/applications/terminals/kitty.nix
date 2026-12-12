@@ -68,8 +68,8 @@ in
       cursor_blink_interval = 0;
     };
     keybindings = {
-      "ctrl+y" = "copy_or_interrupt";
-      "ctrl+p" = "paste_from_clipboard";
+      "--allow-fallback=shifted,ascii ctrl+y" = "copy_or_interrupt";
+      "--allow-fallback=shifted,ascii ctrl+p" = "paste_from_clipboard";
     };
   };
 
