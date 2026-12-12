@@ -73,7 +73,8 @@ username:
       #(homeModulesDir + "applications/virtualisation/podman-desktop.nix")
 
       (homeModulesDir + "applications/file_managers/yazi.nix")
-      (homeModulesDir + "applications/file_managers/thunar.nix")
+      #(homeModulesDir + "applications/file_managers/thunar.nix")
+      (homeModulesDir + "applications/file_managers/luciole.nix")
 
       (homeModulesDir + "applications/browsers/firefox.nix")
 

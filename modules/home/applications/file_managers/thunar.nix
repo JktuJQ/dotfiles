@@ -17,5 +17,6 @@
     </actions>
   '';
 
+  xdg.mimeApps.defaultApplications."inode/directory" = [ "thunar.desktop" ];
   home.sessionVariables.FILE_MANAGER = "thunar";
 }

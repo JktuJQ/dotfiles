@@ -1,6 +1,7 @@
 { inputs }:
 let
   packagesFromUnstable = [
+    "luciole"
     "codex"
     "amnezia-vpn"
     # "neovim"
