@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ config, ... }:
 let
   colors = config.lib.stylix.colors.withHashtag;
   fontName = config.stylix.fonts.monospace.name;
@@ -17,7 +12,7 @@ in
       mainBar = {
         layer = "top";
         position = "top";
-        margin = "6 20 0 20";
+        margin = "6 20 6 20";
         spacing = 0;
 
         modules-left = [

@@ -17,8 +17,13 @@ let
     fullscreen = lua /* lua */ ''hl.dsp.window.fullscreen({ action = "toggle" })'';
     focusDir = dir: lua /* lua */ ''hl.dsp.focus({ direction = "${dir}" })'';
     moveDir = dir: lua /* lua */ ''hl.dsp.window.move({ direction = "${dir}" })'';
+    focusWorkspace = ws: lua /* lua */ ''hl.dsp.focus({ workspace = "${toString ws}" })'';
+    moveToWorkspace = ws: lua /* lua */ ''hl.dsp.window.move({ workspace = "${toString ws}" })'';
+    drag = lua /* lua */ "hl.dsp.window.drag()";
+    resize = lua /* lua */ "hl.dsp.window.resize()";
     resizeRel =
       x: y: lua /* lua */ "hl.dsp.window.resize({ x = ${toString x}, y = ${toString y}, relative = true })";
+
     curve = { name, points }: {
       _args = [
         name
@@ -28,10 +33,6 @@ let
         }
       ];
     };
-    drag = lua /* lua */ "hl.dsp.window.drag()";
-    resize = lua /* lua */ "hl.dsp.window.resize()";
-    focusWorkspace = ws: lua /* lua */ ''hl.dsp.focus({ workspace = "${toString ws}" })'';
-    moveToWorkspace = ws: lua /* lua */ ''hl.dsp.window.move({ workspace = "${toString ws}" })'';
   };
 
   bind = keys: dispatcher: {
@@ -51,9 +52,9 @@ in
 {
   wayland.windowManager.hyprland = {
     enable = true;
-    configType = "lua";
     systemd.enable = false;
 
+    configType = "lua";
     settings = {
       monitor = [
         {
@@ -71,19 +72,31 @@ in
       ];
 
       config = {
+        binds.window_direction_monitor_fallback = false;
+
         general = {
-          gaps_in = 3;
-          gaps_out = 7;
+          gaps_in = 2;
+          gaps_out = {
+            top = 1;
+            right = 3;
+            bottom = 3;
+            left = 3;
+          };
           border_size = 2;
-          layout = "dwindle";
+          layout = "scrolling";
+          no_focus_fallback = true;
           col = {
             active_border = "${colors.base0D}";
             inactive_border = "${colors.base02}";
           };
         };
-        dwindle = {
-          force_split = 2;
-          preserve_split = true;
+        scrolling = {
+          direction = "right";
+          fullscreen_on_one_column = false;
+          column_width = 0.998;
+          explicit_column_widths = "0.20, 0.35, 0.50, 0.65, 0.80, 1.0";
+          focus_fit_method = 1;
+          wrap_swapcol = false;
         };
         decoration = {
           rounding = 12;
@@ -100,6 +113,7 @@ in
           force_default_wallpaper = -1;
           disable_hyprland_logo = true;
         };
+
         input = {
           kb_layout = "us,ru";
           kb_options = "grp:ctrl_shift_toggle";
@@ -107,6 +121,9 @@ in
           touchpad = {
             natural_scroll = true;
             disable_while_typing = false;
+            clickfinger_behavior = true;
+            tap_to_click = true;
+            tap_button_map = "lrm";
           };
           sensitivity = 0;
         };
@@ -286,15 +303,24 @@ in
         }
       ]) (lib.range 1 workspaces);
 
+      gesture = [
+        {
+          fingers = 3;
+          direction = "horizontal";
+          action = "scroll_move";
+        }
+      ];
+
       bind = [
         (bind "SUPER + Q" dsp.close)
         (bind "SUPER + SHIFT + Q" dsp.kill)
-        (bind "SUPER + CTRL + SHIFT + ALT + Q" (dsp.exec "loginctl terminate-user $USER"))
+        (bind "SUPER + CTRL + ALT + Q" (dsp.exec "loginctl terminate-user $USER"))
 
         (bind "SUPER + F" dsp.fullscreen)
         (bind "SUPER + SHIFT + F" dsp.float)
 
-        (bind "SUPER + S" (dsp.layout "togglesplit"))
+        (bind "SUPER + D" (dsp.layout "consume_or_expel prev"))
+        (bind "SUPER + C" (dsp.layout "center"))
 
         (bind "SUPER + H" (dsp.focusDir "l"))
         (bind "SUPER + L" (dsp.focusDir "r"))
@@ -304,10 +330,16 @@ in
         (bind "SUPER + SHIFT + L" (dsp.moveDir "r"))
         (bind "SUPER + SHIFT + K" (dsp.moveDir "u"))
         (bind "SUPER + SHIFT + J" (dsp.moveDir "d"))
-        (bindOpts "SUPER + ALT + H" (dsp.resizeRel (-10) 0) { repeating = true; })
-        (bindOpts "SUPER + ALT + L" (dsp.resizeRel 10 0) { repeating = true; })
-        (bindOpts "SUPER + ALT + K" (dsp.resizeRel 0 (-10)) { repeating = true; })
-        (bindOpts "SUPER + ALT + J" (dsp.resizeRel 0 10) { repeating = true; })
+
+        (bind "SUPER + ALT + H" (dsp.layout "move -col"))
+        (bind "SUPER + ALT + L" (dsp.layout "move +col"))
+        (bind "SUPER + ALT + SHIFT + H" (dsp.layout "swapcol l"))
+        (bind "SUPER + ALT + SHIFT + L" (dsp.layout "swapcol r"))
+
+        (bind "SUPER + CTRL + ALT + H" (dsp.layout "colresize -conf"))
+        (bind "SUPER + CTRL + ALT + L" (dsp.layout "colresize +conf"))
+        (bindOpts "SUPER + CTRL + ALT + K" (dsp.resizeRel 0 (-10)) { repeating = true; })
+        (bindOpts "SUPER + CTRL + ALT + J" (dsp.resizeRel 0 10) { repeating = true; })
 
         (bind "SUPER + left" (dsp.focusWorkspace "r-1"))
         (bind "SUPER + right" (dsp.focusWorkspace "r+1"))
@@ -321,8 +353,8 @@ in
         (bind "SUPER + E" (dsp.exec config.home.sessionVariables.FILE_MANAGER))
         (bind "SUPER + escape" (dsp.exec "wlogout"))
 
-        (bind "Print" (dsp.exec "hyprshot -m output"))
-        (bind "SUPER + Print" (dsp.exec "hyprshot -m window"))
+        (bind "SUPER + S" (dsp.exec "hyprshot -m output"))
+        (bind "SUPER + CTRL + S" (dsp.exec "hyprshot -m window"))
         (bind "SUPER + SHIFT + S" (dsp.exec "hyprshot -m region --clipboard-only --freeze"))
         (bind "SUPER + CTRL + SHIFT + S" (dsp.exec "hyprshot -m region --freeze"))
 
