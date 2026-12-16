@@ -1,12 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
-let
-  colors = config.lib.stylix.colors;
-in
+{ pkgs, ... }:
 {
   home.packages = with pkgs; [
     anyrun

@@ -12,12 +12,32 @@ let
   peersFile = "/var/lib/wireguard/peers.conf";
 in
 {
-  networking.firewall.allowedUDPPorts = [ port ];
+  networking = {
+    firewall.allowedUDPPorts = [ port ];
 
-  networking.nat = {
-    enable = true;
-    externalInterface = externalInterface;
-    internalInterfaces = [ "wg0" ];
+    nat = {
+      enable = true;
+      inherit externalInterface;
+      internalInterfaces = [ "wg0" ];
+    };
+
+    wireguard = {
+      enable = true;
+      interfaces.wg0 = {
+        type = "amneziawg";
+        ips = [ "${serverIP}/24" ];
+        privateKeyFile = config.age.secrets."wireguard_server_key".path;
+        listenPort = port;
+        peers = [ ];
+
+        postSetup = /* bash */ ''
+          ${pkgs.iptables}/bin/iptables -t nat -A POSTROUTING -s ${subnet} -o ${externalInterface} -j MASQUERADE
+        '';
+        postShutdown = /* bash */ ''
+          ${pkgs.iptables}/bin/iptables -t nat -D POSTROUTING -s ${subnet} -o ${externalInterface} -j MASQUERADE
+        '';
+      };
+    };
   };
   boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
 
@@ -25,23 +45,6 @@ in
     file = secretsDir + "wireguard_server_key.age";
     owner = "root";
     group = "root";
-  };
-  networking.wireguard = {
-    enable = true;
-    interfaces.wg0 = {
-      type = "amneziawg";
-      ips = [ "${serverIP}/24" ];
-      privateKeyFile = config.age.secrets."wireguard_server_key".path;
-      listenPort = port;
-      peers = [ ];
-
-      postSetup = /* bash */ ''
-        ${pkgs.iptables}/bin/iptables -t nat -A POSTROUTING -s ${subnet} -o ${externalInterface} -j MASQUERADE
-      '';
-      postShutdown = /* bash */ ''
-        ${pkgs.iptables}/bin/iptables -t nat -D POSTROUTING -s ${subnet} -o ${externalInterface} -j MASQUERADE
-      '';
-    };
   };
 
   environment.systemPackages = with pkgs; [

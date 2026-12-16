@@ -1,4 +1,8 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  ...
+}:
 let
   colors = config.lib.stylix.colors.withHashtag;
 
@@ -75,13 +79,8 @@ in
         binds.window_direction_monitor_fallback = false;
 
         general = {
-          gaps_in = 2;
-          gaps_out = {
-            top = 1;
-            right = 3;
-            bottom = 3;
-            left = 3;
-          };
+          gaps_in = 3;
+          gaps_out = 2;
           border_size = 2;
           layout = "scrolling";
           no_focus_fallback = true;
@@ -91,11 +90,11 @@ in
           };
         };
         scrolling = {
-          direction = "right";
+          direction = "down";
           fullscreen_on_one_column = false;
-          column_width = 0.998;
-          explicit_column_widths = "0.20, 0.35, 0.50, 0.65, 0.80, 1.0";
+          column_width = 1;
           focus_fit_method = 1;
+          wrap_focus = true;
           wrap_swapcol = false;
         };
         decoration = {
@@ -306,7 +305,7 @@ in
       gesture = [
         {
           fingers = 3;
-          direction = "horizontal";
+          direction = "vertical";
           action = "scroll_move";
         }
       ];
@@ -322,22 +321,20 @@ in
         (bind "SUPER + D" (dsp.layout "consume_or_expel prev"))
         (bind "SUPER + C" (dsp.layout "center"))
 
-        (bind "SUPER + H" (dsp.focusDir "l"))
-        (bind "SUPER + L" (dsp.focusDir "r"))
-        (bind "SUPER + K" (dsp.focusDir "u"))
-        (bind "SUPER + J" (dsp.focusDir "d"))
+        (bind "SUPER + H" (dsp.layout "focus l"))
+        (bind "SUPER + L" (dsp.layout "focus r"))
+        (bind "SUPER + K" (dsp.layout "focus u"))
+        (bind "SUPER + J" (dsp.layout "focus d"))
         (bind "SUPER + SHIFT + H" (dsp.moveDir "l"))
         (bind "SUPER + SHIFT + L" (dsp.moveDir "r"))
         (bind "SUPER + SHIFT + K" (dsp.moveDir "u"))
         (bind "SUPER + SHIFT + J" (dsp.moveDir "d"))
 
-        (bind "SUPER + ALT + H" (dsp.layout "move -col"))
-        (bind "SUPER + ALT + L" (dsp.layout "move +col"))
-        (bind "SUPER + ALT + SHIFT + H" (dsp.layout "swapcol l"))
-        (bind "SUPER + ALT + SHIFT + L" (dsp.layout "swapcol r"))
+        (bind "SUPER + ALT + K" (dsp.layout "move -col"))
+        (bind "SUPER + ALT + J" (dsp.layout "move +col"))
+        (bind "SUPER + ALT + SHIFT + K" (dsp.layout "swapcol l"))
+        (bind "SUPER + ALT + SHIFT + J" (dsp.layout "swapcol r"))
 
-        (bind "SUPER + CTRL + ALT + H" (dsp.layout "colresize -conf"))
-        (bind "SUPER + CTRL + ALT + L" (dsp.layout "colresize +conf"))
         (bindOpts "SUPER + CTRL + ALT + K" (dsp.resizeRel 0 (-10)) { repeating = true; })
         (bindOpts "SUPER + CTRL + ALT + J" (dsp.resizeRel 0 10) { repeating = true; })
 
@@ -373,12 +370,45 @@ in
     };
 
     extraConfig = /* lua */ ''
-      local monitor = 0
+      local pairPresets = {
+          { 0.80, 0.65, 0.50 },
+          { 0.50, 0.65, 0.80 },
+      }
 
+      local function resizePair(presets, direction)
+          local window = hl.get_active_window()
+          local screen = hl.get_active_monitor()
+          local layout = window and window.layout
+          local row = layout and layout.name == "scrolling" and layout.column
+          if not screen or not row or #row.windows ~= 2 then return end
+
+          local left, right = row.windows[1], row.windows[2]
+          if left.at.x > right.at.x then left, right = right, left end
+          if left.fullscreen ~= 0 or right.fullscreen ~= 0 then return end
+
+          local ratio = left.size.x / (left.size.x + right.size.x)
+          local reserved = screen.reserved
+          local height = screen.mode.height - reserved.top - reserved.bottom - 14
+
+          for _, preset in ipairs(presets) do
+              if (preset - ratio) * direction > 0.005 then
+                  local delta = math.floor((ratio - preset) * height + 0.5)
+                  hl.dispatch(hl.dsp.window.resize({ window = left, x = delta, y = 0, relative = true }))
+                  return
+              end
+          end
+      end
+      hl.bind("SUPER + CTRL + ALT + H", function()
+          resizePair(pairPresets[1], -1)
+      end)
+      hl.bind("SUPER + CTRL + ALT + L", function()
+          resizePair(pairPresets[2], 1)
+      end)
+
+      local monitor = 0
       hl.bind("SUPER + TAB", function()
           monitor = (monitor + 1) % 2
       end)
-
       hl.bind("SUPER + SHIFT + TAB + A", function()
           local source = hl.get_active_monitor()
           if not source then return end
@@ -414,7 +444,6 @@ in
               }))
           end
       end)
-
       for i = 1, ${toString workspaces} do
           local num = i
 

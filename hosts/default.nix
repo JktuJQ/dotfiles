@@ -86,7 +86,7 @@ let
     builder: cfg:
     let
       userModules = map (
-        file: (import file) (lib.removeSuffix ".nix" (builtins.baseNameOf file))
+        file: (import file) (lib.removeSuffix ".nix" (baseNameOf file))
       ) cfg.userFiles;
 
       hostNameModule =

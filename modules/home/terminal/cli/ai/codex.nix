@@ -19,7 +19,7 @@
 
       tui = {
         status_line = [
-          "model"
+          "model-with-reasoning"
           "current-dir"
           "thread-name"
           "five-hour-limit"

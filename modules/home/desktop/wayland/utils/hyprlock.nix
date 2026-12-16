@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   colors = config.lib.stylix.colors;
   font = config.stylix.fonts.monospace.name;
@@ -122,7 +122,9 @@ in
           valign = "top";
         }
         {
-          text = "$LAYOUT";
+          text = ''
+            cmd[update:2000] ${pkgs.hyprland}/bin/hyprctl devices -j | ${pkgs.jq}/bin/jq -r '([.keyboards[] | select(.main == true) | .active_keymap] | first) // ([.keyboards[0].active_keymap] | first) // ""'
+          '';
           color = "rgb(${colors.base05})";
           font_size = 14;
           font_family = font;

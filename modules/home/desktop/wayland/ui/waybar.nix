@@ -12,7 +12,6 @@ in
       mainBar = {
         layer = "top";
         position = "top";
-        margin = "6 20 6 20";
         spacing = 0;
 
         modules-left = [
@@ -311,8 +310,18 @@ in
         padding: 0 2px;
       }
       window#waybar {
-        background-color: transparent;
-        min-height: 36px;
+        background: mix(@bg, ${colors.base02}, 0.375);
+        border-bottom: 2px solid ${colors.base03};
+        border-radius: 0;
+      }
+      window#waybar > box {
+        padding: 4px 0 6px;
+      }
+      window#waybar .modules-left {
+        margin-left: 20px;
+      }
+      window#waybar .modules-right {
+        margin-right: 20px;
       }
 
       window#waybar #custom-nixlogo {

@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, ... }:
 {
   programs.fish = {
     enable = true;
@@ -11,10 +11,6 @@
       {
         name = "fzf-fish";
         src = pkgs.fishPlugins.fzf-fish.src;
-      }
-      {
-        name = "done";
-        src = pkgs.fishPlugins.done.src;
       }
       {
         name = "colored-man-pages";
