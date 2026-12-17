@@ -9,7 +9,7 @@ let
     # "yazi"
   ];
 in
-final: prev:
+_final: prev:
 let
   unstable = import inputs.nixpkgs-unstable {
     system = prev.stdenv.hostPlatform.system;

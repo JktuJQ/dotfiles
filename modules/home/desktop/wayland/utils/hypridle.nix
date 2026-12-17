@@ -4,8 +4,9 @@
 
     settings = {
       general = {
-        lock_cmd = "hyprlock";
-        before_sleep_cmd = "hyprlock";
+        lock_cmd = /* bash */ ''pgrep -u "$(id -u)" -x hyprlock >/dev/null || { hyprctl switchxkblayout all 0; exec hyprlock; }'';
+        before_sleep_cmd = "loginctl lock-session";
+        inhibit_sleep = 3;
         ignore_dbus_inhibit = false;
       };
 
@@ -17,7 +18,7 @@
         }
         {
           timeout = 900;
-          on-timeout = "hyprlock";
+          on-timeout = "loginctl lock-session";
         }
       ];
     };

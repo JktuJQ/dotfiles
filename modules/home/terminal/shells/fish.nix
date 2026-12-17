@@ -13,6 +13,10 @@
         src = pkgs.fishPlugins.fzf-fish.src;
       }
       {
+        name = "done";
+        src = pkgs.fishPlugins.done.src;
+      }
+      {
         name = "colored-man-pages";
         src = pkgs.fishPlugins.colored-man-pages.src;
       }

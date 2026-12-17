@@ -85,9 +85,7 @@ let
   buildConfig =
     builder: cfg:
     let
-      userModules = map (
-        file: (import file) (lib.removeSuffix ".nix" (baseNameOf file))
-      ) cfg.userFiles;
+      userModules = map (file: (import file) (lib.removeSuffix ".nix" (baseNameOf file))) cfg.userFiles;
 
       hostNameModule =
         { lib, hostname, ... }:
@@ -105,7 +103,7 @@ let
     in
     builder {
       inherit (cfg) system;
-      modules = modules;
+      inherit modules;
       specialArgs = commonSpecialArgs // {
         inherit (cfg) system hostname;
         inherit inputs;

@@ -4,7 +4,7 @@
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     fenix = {
       url = "github:nix-community/fenix";
@@ -14,7 +14,6 @@
 
   outputs =
     {
-      self,
       flake-utils,
       nixpkgs,
       fenix,
@@ -27,7 +26,7 @@
         rustChannel = "stable"; # "beta", "nightly"
 
         rust = fenix.packages.${system}.${rustChannel};
-        toolchain = rust.toolchain;
+        inherit (rust) toolchain;
       in
       {
         devShells.default = pkgs.mkShell {

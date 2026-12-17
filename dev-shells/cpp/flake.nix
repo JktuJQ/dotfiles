@@ -4,12 +4,11 @@
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs =
     {
-      self,
       flake-utils,
       nixpkgs,
     }:
@@ -41,7 +40,7 @@
           ++ (if pkgs.stdenv.hostPlatform.system == "aarch64-darwin" then [ ] else [ pkgs.gdb ]);
       in
       {
-        devShells.default = pkgs.mkShell.override { stdenv = stdenv; } {
+        devShells.default = pkgs.mkShell.override { inherit stdenv; } {
           packages = extraTools;
           shellHook = /* bash */ ''
             echo -e "\e[36m\e[0m C++ (${compiler}) environment ready"

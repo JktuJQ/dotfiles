@@ -2,6 +2,8 @@
 {
   imports = [
     (nixosModulesDir + "nix.nix")
+    (nixosModulesDir + "nix-ld.nix")
+
     (nixosModulesDir + "documentation.nix")
 
     (nixosModulesDir + "system/boot.nix")

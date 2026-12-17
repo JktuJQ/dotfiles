@@ -4,12 +4,11 @@
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs =
     {
-      self,
       flake-utils,
       nixpkgs,
     }:
@@ -18,34 +17,30 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
 
-        pythonVersion = "3.12"; # "3.12", "3.13"
-
-        python = pkgs."python${builtins.replaceStrings [ "." ] [ "" ] pythonVersion}";
       in
       {
         devShells.default = pkgs.mkShellNoCC {
-          venvDir = ".venv";
-
           packages = with pkgs; [
-            python
-            python.pkgs.pip
-            python.pkgs.venvShellHook
+            uv
 
             basedpyright
-            python.pkgs.black
+            black
           ];
 
-          postShellHook = /* bash */ ''
-            venvVersionWarn() {
-              local venvVersion
-              venvVersion="$("$venvDir/bin/python" -c 'import platform; print(platform.python_version())')"
-              if [[ "$venvVersion" != "${python.version}" ]]; then
-                echo "⚠️  Python version mismatch: [$venvVersion (venv)] != [${python.version} (system)]"
-                echo "   Delete '$venvDir' and reload to rebuild for version ${python.version}"
-              fi
-            }
-            venvVersionWarn
-            echo -e "\e[34m\e[0m Python (${pythonVersion}) environment ready"
+          shellHook = /* bash */ ''
+            if [[ -f pyproject.toml ]]; then
+              uv sync --managed-python --no-install-project --quiet
+            else
+              uv venv --managed-python --quiet
+            fi
+
+            source .venv/bin/activate
+
+            if [[ ! -f pyproject.toml && -f requirements.txt ]]; then
+              uv pip sync requirements.txt --quiet
+            fi
+
+            echo -e "\e[34m\e[0m Python environment ready"
           '';
         };
       }

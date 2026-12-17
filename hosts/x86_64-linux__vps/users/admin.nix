@@ -1,7 +1,5 @@
 username:
 {
-  config,
-  pkgs,
   homeModulesDir,
   secretsDir,
   ...
@@ -29,7 +27,7 @@ username:
     home = {
       stateVersion = "26.05";
 
-      username = username;
+      inherit username;
       homeDirectory = "/home/${username}";
       #sessionVariables.EDITOR = "vim";
     };
